@@ -263,7 +263,7 @@ Pre-compiled binaries are available for a symbolic price to support the developm
 **TL;DR:** I’m testing if software development can become my full-time career, or if I should go back to medical school. Buying a license directly supports this journey.
 
 Here is the long story:
-ReadySet is my first major, serious software project. I poured time and passion into crafting this tool  
+ReapySet is my first major, serious software project. I poured time and passion into crafting this tool  
 
 Instead of going the traditional FOSS (Free and Open Source) route, I chose a **source-available / paid binary model** for two main reasons:
 
