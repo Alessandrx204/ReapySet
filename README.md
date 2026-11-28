@@ -89,7 +89,9 @@ Think of it as a **developer launcher + project initialiser**, with a focus on c
 - `FastApi`
 - `Streamlit`
 - `Flask`
-
+- `Tkinter/CustomTkinter(Ctk)` choice and bootstrap af a basic gui
+- `PythonTelegramBot(PTB)` bootstrap if a simple async answet bot 
+- `Discord.py` basic sample disxord bot as instructrd by Discord developer portal
 ---
 
 ## development Screenshots
