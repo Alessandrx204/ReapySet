@@ -1,5 +1,5 @@
 # (WIP) ReapySet
-developer environment initialiser wrote in pyside6 still eavily in development
+developer environment initialiser written in pyside6 still eavily in development
 
 
 # ReapySet 🚀
