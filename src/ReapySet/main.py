@@ -1,17 +1,16 @@
 import atexit
-#import os
 import sys
 import time
 
-import ReapySet.init_shell as i_sh
+import ReapySet.init_macos_term as init_sh
 from ReapySet.theme_manager import ThemeManager
-from config import BuildConfig
+from ReapySet.config import BuildConfig
 
 start_time: float | int = time.perf_counter()
 
 
 def main() -> None:
-    i_sh.init_macos_term_path()
+    init_sh.init_macos_term_path()
 
     #import qdarktheme
     from PySide6.QtCore import QTimer
