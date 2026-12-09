@@ -1295,7 +1295,7 @@ class ConfirmButtonLogic:
                 layout.rowCount(),  # new row
                 0,  # col 0
                 1,  # row 1
-                layout.columnCount()  # all thr colums
+                layout.columnCount()  # all thr columns
             )
 
         ok_button = msg.addButton("OK", QMessageBox.ButtonRole.AcceptRole)
@@ -1522,7 +1522,7 @@ class ConfirmButtonLogic:
                                    p_info_txt=f"{Mwc.Widget1.cookiecutter_error_msg}: {error_info}")
                 return
 
-            # --- PYTHON OUTCOMES ---
+            # --- PYTHON OUTCOMES ----
 
             case "pythonpackageinstallerror":
                 logger.error(f"PACKAGE INSTALL ERROR: {error_info}")

@@ -5,6 +5,7 @@ import time
 
 import ReapySet.init_shell as i_sh
 from ReapySet.theme_manager import ThemeManager
+from config import BuildConfig
 
 start_time: float | int = time.perf_counter()
 
@@ -72,8 +73,15 @@ def main() -> None:
         TomlHandler.clear_sandbox()
         atexit.register(TomlHandler.clear_sandbox)
         sys.exit(1)
-    else:
-        pass
+
+    if not BuildConfig.DEV_ALLOW_RUN_FROM_SOURCE:# disallow in production
+        if not "__compiled__" in globals():
+            logger.error(
+                "Execution from source is restricted to development environments. "
+                "Please use a compiled build of ReapySet."
+            )
+            TomlHandler.clear_sandbox()
+            sys.exit(1)
 
 
     menubar: QMenuBar = m_window.menuBar()

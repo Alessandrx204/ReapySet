@@ -135,6 +135,7 @@ class RpsMainWindow(QMainWindow):
         file_menu.addSeparator()
 
         locate_config_action = QAction(Mwc.locate_config_file_action_txt, self)
+        locate_config_action.setMenuRole(QAction.MenuRole.NoRole) # esnures the word config isnt mistaken for the Config role
         locate_config_action.triggered.connect(
             lambda: self.reveal_in_file_manager(CONFIG_PATH)
         )

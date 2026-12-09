@@ -1007,4 +1007,6 @@ class LogicVariables:
     }
 
 
+class BuildConfig:
 
+    DEV_ALLOW_RUN_FROM_SOURCE: bool = False
