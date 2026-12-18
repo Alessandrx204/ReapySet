@@ -6,7 +6,6 @@ from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
 
-import tomlkit
 from PySide6.QtCore import QEasingCurve
 
 import ReapySet.lang as lang
@@ -637,9 +636,9 @@ class MwConfig:
             img = self.images
             self.button_dict = {
                 "Python":                 ["PY",       img.python_logo],
+                ".NET (W.I.P.)":          ["DOTNET",   img.dotnet_logo],
                 "Ts/JavaScript (W.I.P.)": ["JS",     img.javascript_logo],
                 "Rust (W.I.P.)":          ["RUST",     img.rust_logo],
-                ".NET (W.I.P.)":          ["DOTNET",   img.dotnet_logo],
                 "Kotlin/Java (W.I.P.)":   ["KT",       img.kotlin_logo],
             }
 
@@ -666,14 +665,16 @@ class MwConfig:
                             "            }\n"
                             "        ")
 
-        """python"""
-        py_qlabel_txt: str = lang.MwConfig.Widget3.py_qlabel_txt
-        py_interp_qcbox_top_txt: str = lang.MwConfig.Widget3.py_interp_qcbox_top_txt
-        py_unb_interp_qlinedit_top_txt: str = lang.MwConfig.Widget3.py_unb_interp_qlinedit_top_txt
-        py_unb_interp_qlinedit_inner_txt: str = lang.MwConfig.Widget3.py_unb_interp_qlinedit_inner_txt
-        py_frameworks_sep_label_txt: str = lang.MwConfig.Widget3.py_frameworks_sep_label_txt
+        @dataclass
+        class S1Python:
+            """python"""
+            py_qlabel_txt: str = lang.MwConfig.Widget3.py_qlabel_txt
+            py_interp_qcbox_top_txt: str = lang.MwConfig.Widget3.py_interp_qcbox_top_txt
+            py_unb_interp_qlinedit_top_txt: str = lang.MwConfig.Widget3.py_unb_interp_qlinedit_top_txt
+            py_unb_interp_qlinedit_inner_txt: str = lang.MwConfig.Widget3.py_unb_interp_qlinedit_inner_txt
+            py_fmk_label_txt: str = lang.MwConfig.Widget3.py_fmk_label_txt
 
-        py_qccombobox_toptxt_qss = f"""
+            py_qccombobox_toptxt_qss = f"""
             QLabel {{
                 font-family: Arial;
                 font-weight: bold;
@@ -682,71 +683,71 @@ class MwConfig:
             }}
             """
 
-        py_qlabel_qss: str = (
-            ""
-            "QLabel { \n"
-            "    font-family: \"Arial\" ;\n"
-            "    letter-spacing: 1.5px; \n"
-            "    font-style: normal; \n"
-            "    color: white; \n"
-            "    font-weight: 200;\n"
-            f"    font-size: {23 if os.name != 'nt' else 18}pt;\n"
-            "    padding: 20px;\n"
-            "    qproperty-alignment: AlignCenter; \n"
-            "}"
-        )
+            py_qlabel_qss: str = (
+                ""
+                "QLabel { \n"
+                "    font-family: \"Arial\" ;\n"
+                "    letter-spacing: 1.5px; \n"
+                "    font-style: normal; \n"
+                "    color: white; \n"
+                "    font-weight: 200;\n"
+                f"    font-size: {23 if os.name != 'nt' else 18}pt;\n"
+                "    padding: 20px;\n"
+                "    qproperty-alignment: AlignCenter; \n"
+                "}"
+            )
 
-        py_radiobutton_qss: str = (
-            "QRadioButton {\n"
-            "    spacing: -1px;\n"
-            "    padding: 3px 14px;\n"
-            "    border: 2px solid rgba(0, 0, 0, 0.3);\n"
-            "    border-radius: 7px;\n"
-            "    background: qlineargradient(\n"
-            "        x1:0, y1:0,\n"
-            "        x2:0, y2:1,\n"
-            "        stop:0 rgba(50, 50, 50, 180),\n"
-            "        stop:1 rgba(30, 30, 30, 200)\n"
-            "    );\n"
-            "    color: rgba(235, 235, 235, 220);\n"
-            "    font-size: 12px;\n"
-            "    min-width: 90px;\n"
-            "}\n"
-            "\n"
-            "QRadioButton:hover {\n"
-            "    border: 1px solid rgba(255, 255, 255, 0.18);\n"
-            "    background: qlineargradient(\n"
-            "        x1:0, y1:0,\n"
-            "        x2:0, y2:1,\n"
-            "        stop:0 rgba(70, 70, 70, 200),\n"
-            "        stop:1 rgba(40, 40, 40, 220)\n"
-            "    );\n"
-            "}\n"
-            "\n"
-            "QRadioButton:disabled {\n"
-            "    border: 2px solid rgba(0, 0, 0, 0.18);\n"
-            "    background: qlineargradient(\n"
-            "        x1:0, y1:0,\n"
-            "        x2:0, y2:1,\n"
-            "        stop:0 rgba(38, 38, 38, 120),\n"
-            "        stop:1 rgba(24, 24, 24, 140)\n"
-            "    );\n"
-            "    color: rgba(180, 180, 180, 95);\n"
-            "}\n"
-            "\n"
-            "QRadioButton:checked {\n"
-            "  \n"
-            "    border: 2px solid rgba(0, 0, 0, 0.3);\n"
-            "    \n"
-            "    /* Reversed gradient (darker at the top) to create an internal shadow effect */\n"
-            "\n"
-            "\n"
-            "    /* A touch of very muted pink, just to highlight the selection */\n"
-            "    color: rgba(230, 190, 255, 0.90); \n"
-            "    font-weight: 500; \n"
-            "}"
-        )
-        py_qcheckbox_qss: str = """
+            py_radiobutton_qss: str = (
+                "QRadioButton {\n"
+                "    spacing: -1px;\n"
+                "    padding: 3px 14px;\n"
+                "    border: 2px solid rgba(0, 0, 0, 0.3);\n"
+                "    border-radius: 7px;\n"
+                "    background: qlineargradient(\n"
+                "        x1:0, y1:0,\n"
+                "        x2:0, y2:1,\n"
+                "        stop:0 rgba(50, 50, 50, 180),\n"
+                "        stop:1 rgba(30, 30, 30, 200)\n"
+                "    );\n"
+                "    color: rgba(235, 235, 235, 220);\n"
+                "    font-size: 12px;\n"
+                "    min-width: 90px;\n"
+                "}\n"
+                "\n"
+                "QRadioButton:hover {\n"
+                "    border: 1px solid rgba(255, 255, 255, 0.18);\n"
+                "    background: qlineargradient(\n"
+                "        x1:0, y1:0,\n"
+                "        x2:0, y2:1,\n"
+                "        stop:0 rgba(70, 70, 70, 200),\n"
+                "        stop:1 rgba(40, 40, 40, 220)\n"
+                "    );\n"
+                "}\n"
+                "\n"
+                "QRadioButton:disabled {\n"
+                "    border: 2px solid rgba(0, 0, 0, 0.18);\n"
+                "    background: qlineargradient(\n"
+                "        x1:0, y1:0,\n"
+                "        x2:0, y2:1,\n"
+                "        stop:0 rgba(38, 38, 38, 120),\n"
+                "        stop:1 rgba(24, 24, 24, 140)\n"
+                "    );\n"
+                "    color: rgba(180, 180, 180, 95);\n"
+                "}\n"
+                "\n"
+                "QRadioButton:checked {\n"
+                "  \n"
+                "    border: 2px solid rgba(0, 0, 0, 0.3);\n"
+                "    \n"
+                "    /* Reversed gradient (darker at the top) to create an internal shadow effect */\n"
+                "\n"
+                "\n"
+                "    /* A touch of very muted pink, just to highlight the selection */\n"
+                "    color: rgba(230, 190, 255, 0.90); \n"
+                "    font-weight: 500; \n"
+                "}"
+            )
+            py_qcheckbox_qss: str = """
                                     QCheckBox {
                                         font-family: "Arial";
                                         font-size: 13pt;
@@ -775,109 +776,161 @@ class MwConfig:
                                         color: gray;
                                     }
                                                       """
-        uv_error_msg: str = lang.MwConfig.Widget3.uv_error_msg
-        conda_mamaba_error_msg: str = lang.MwConfig.Widget3.conda_mamba_error_msg
+            uv_error_msg: str = lang.MwConfig.Widget3.uv_error_msg
+            conda_mamaba_error_msg: str = lang.MwConfig.Widget3.conda_mamba_error_msg
 
-        py_MAX_RBTNS_PER_ROW: int = 4
-        py_PM_RBTNS_ENTRIES: tuple[tuple[str, str, str, str], ...] = field(default_factory=lambda: (
-            ("PY:UV", "uv", "uv_logo.png",
-             lang.MwConfig.Widget3.py_uv_tooltip),
+            py_MAX_RBTNS_PER_ROW: int = 4
+            py_PM_RBTNS_ENTRIES: tuple[tuple[str, str, str, str], ...] = field(default_factory=lambda: (
+                ("PY:UV", "uv", "uv_logo.png",
+                 lang.MwConfig.Widget3.py_uv_tooltip),
 
-            ("PY:VENV", "Venv", "python_logo.png",
-             lang.MwConfig.Widget3.py_pip_tooltip),
+                ("PY:VENV", "Venv", "python_logo.png",
+                 lang.MwConfig.Widget3.py_pip_tooltip),
 
-            ("PY:POETRY", "Poetry", "poetry_logo.png",
-             lang.MwConfig.Widget3.py_poetry_tooltip),
+                ("PY:POETRY", "Poetry", "poetry_logo.png",
+                 lang.MwConfig.Widget3.py_poetry_tooltip),
 
-            ("PY:HATCH", "Hatch", "pip_logo.png",
-             lang.MwConfig.Widget3.py_hatch_tooltip),
+                ("PY:HATCH", "Hatch", "pip_logo.png",
+                 lang.MwConfig.Widget3.py_hatch_tooltip),
 
-            ("PY:CONDA", "Conda", "conda_logo.png",
-             lang.MwConfig.Widget3.py_conda_tooltip),
+                ("PY:CONDA", "Conda", "conda_logo.png",
+                 lang.MwConfig.Widget3.py_conda_tooltip),
 
-            ("PY:PIXI", "Pixi", "pixi_logo.png",
-             lang.MwConfig.Widget3.py_pixi_tooltip),
+                ("PY:PIXI", "Pixi", "pixi_logo.png",
+                 lang.MwConfig.Widget3.py_pixi_tooltip),
 
-            ("PY:MAMBA", "Mamba", "mamba_logo.png",
-             lang.MwConfig.Widget3.py_mamba_tooltip),
+                ("PY:MAMBA", "Mamba", "mamba_logo.png",
+                 lang.MwConfig.Widget3.py_mamba_tooltip),
 
-            ("PY:PIPENV", "Pipenv", "pipenv_logo.png",
-             lang.MwConfig.Widget3.py_pipenv_tooltip),
+                ("PY:PIPENV", "Pipenv", "pipenv_logo.png",
+                 lang.MwConfig.Widget3.py_pipenv_tooltip),
 
-            ("PY:VIRTUALENV", "Virtualenv", "virtualenv_logo.png",
-             lang.MwConfig.Widget3.py_virtualenv_tooltip),
+                ("PY:VIRTUALENV", "Virtualenv", "virtualenv_logo.png",
+                 lang.MwConfig.Widget3.py_virtualenv_tooltip),
 
-            ("PY:PDM", "PDM", "pdm_logo.png",
-             lang.MwConfig.Widget3.py_pdm_tooltip),
-            #("PY:MOJO", "Mojo (W.I.P.)", "mojo_logo.png", ""),
-                                                                ))
-        py_FMK_RBTNS_ENTRIES: tuple[tuple[str, str, str, str], ...] = field(default_factory=lambda: (
-            ("PY:DJANGO", f"Django{" "*6}", "django_logo.png",
-             lang.MwConfig.Widget3.py_django_tooltip),
+                ("PY:PDM", "PDM", "pdm_logo.png",
+                 lang.MwConfig.Widget3.py_pdm_tooltip),
+                #("PY:MOJO", "Mojo (W.I.P.)", "mojo_logo.png", ""),
+                                                                    ))
+            py_FMK_RBTNS_ENTRIES: tuple[tuple[str, str, str, str], ...] = field(default_factory=lambda: (
+                ("PY:DJANGO", f"Django{" "*6}", "django_logo.png",
+                 lang.MwConfig.Widget3.py_django_tooltip),
 
-            ("PY:FLASK", "Flask", "flask_logo.png",
-             lang.MwConfig.Widget3.py_flask_tooltip),
+                ("PY:FLASK", "Flask", "flask_logo.png",
+                 lang.MwConfig.Widget3.py_flask_tooltip),
 
-            ("PY:FASTAPI", f"FastAPI{" "*6}", "fastapi_logo.png",
-             lang.MwConfig.Widget3.py_fastapi_tooltip),
+                ("PY:FASTAPI", f"FastAPI{" "*6}", "fastapi_logo.png",
+                 lang.MwConfig.Widget3.py_fastapi_tooltip),
 
-            ("PY:STREAMLIT", f"Streamlit{" "*6}", "streamlit_logo.png",
-             lang.MwConfig.Widget3.py_streamlit_tooltip),
+                ("PY:STREAMLIT", f"Streamlit{" "*6}", "streamlit_logo.png",
+                 lang.MwConfig.Widget3.py_streamlit_tooltip),
 
-            ("PY:PYSCRIPT", "PyScript", "pyscript_logo.png",
-             lang.MwConfig.Widget3.py_pyscript_tooltip),
+                ("PY:PYSCRIPT", "PyScript", "pyscript_logo.png",
+                 lang.MwConfig.Widget3.py_pyscript_tooltip),
 
-            ("PY:PYSIDE6", "PySide6", "pyside6_logo.png",
-             lang.MwConfig.Widget3.py_pyside6_tooltip),
+                ("PY:PYSIDE6", "PySide6", "pyside6_logo.png",
+                 lang.MwConfig.Widget3.py_pyside6_tooltip),
 
-            ("PY:JUPYTER", "Jupyter N.book", "jupyter_logo.png",
-             lang.MwConfig.Widget3.py_jupyter_tooltip),
-            ("PY:MARIMO", "Marimo N.book", "marimo_logo.png",
-             lang.MwConfig.Widget3.py_marimo_tooltip),
+                ("PY:JUPYTER", "Jupyter N.book", "jupyter_logo.png",
+                 lang.MwConfig.Widget3.py_jupyter_tooltip),
+                ("PY:MARIMO", "Marimo N.book", "marimo_logo.png",
+                 lang.MwConfig.Widget3.py_marimo_tooltip),
 
-            ("PY:FLET", "Flet", "flet_logo.png",
-             lang.MwConfig.Widget3.py_flet_tooltip),
+                ("PY:FLET", "Flet", "flet_logo.png",
+                 lang.MwConfig.Widget3.py_flet_tooltip),
 
-            ("PY:TK_CHOICE", "Ctk/Tkinter", "tkinter_logo.png",
-             lang.MwConfig.Widget3.py_tkinter_tooltip),
+                ("PY:TK_CHOICE", "Ctk/Tkinter", "tkinter_logo.png",
+                 lang.MwConfig.Widget3.py_tkinter_tooltip),
 
-            ("PY:PTB", "Telegram Bot", "ptb_logo.png",
-             lang.MwConfig.Widget3.py_ptb_tooltip),
+                ("PY:PTB", "Telegram Bot", "ptb_logo.png",
+                 lang.MwConfig.Widget3.py_ptb_tooltip),
 
-            ("PY:DISCORDPY", "Discord.py", "discordpy_logo.png",
-             lang.MwConfig.Widget3.py_discordpy_tooltip),
-
-
-
-        ))
-        py_python_qlabel_coords: tuple[int, int] = (0, 0)
-        py_pkg_manager_rbtns_coords: tuple[int, int] = (2, 0)
-        py_frameworks_sep_label_coords: tuple[int, int] = (4, 0)
-        py_fmk_rbtns_coords: tuple[int, int] = (5, 0)
-        py_pytest_qcheckbox_coords: tuple[int, int] = (1,4)
-        py_pytest_tooltip: str = lang.MwConfig.Widget3.py_pytest_tooltip
+                ("PY:DISCORDPY", "Discord.py", "discordpy_logo.png",
+                 lang.MwConfig.Widget3.py_discordpy_tooltip),
 
 
-        py_interpreter_qcombobox_coords: tuple[int, int] = (0, 4)
-        py_unb_interpreter_box_coords: tuple[int, int] = (4, 4)
-        py_pkg_manager_rbtns_spacing: int = 4
-        QlineEditQSS: str = ("\n"
-                             "                QLineEdit {\n"
-                             "                    font-size: 12px;\n"
-                             "                    border: 2px solid rgb(65, 65, 63);\n"
-                             "                    border-radius: 5px;\n"
-                             "                    background-color: rgb(30, 30, 28);\n"
-                             "                    color: rgb(220, 220, 220);\n"
-                             "                }\n"
-                             "                QLineEdit:hover {\n"
-                             "                    border: 2px solid rgb(150, 60, 105);      /* dawn pink */\n"
-                             "                    background-color: rgb(38, 38, 36);        /* light pink */\n"
-                             "                }\n"
-                             "                QLineEdit:focus {\n"
-                             "                    border: 2px solid rgb(236, 100, 175);     /* full pink */\n"
-                             "                    background-color: rgb(44, 44, 42);\n"
-                             "                }\n"
-                             "                ")
+
+            ))
+            py_python_qlabel_coords: tuple[int, int] = (0, 0)
+            py_pkg_manager_rbtns_coords: tuple[int, int] = (2, 0)
+            py_frameworks_sep_label_coords: tuple[int, int] = (4, 0)
+            py_fmk_rbtns_coords: tuple[int, int] = (5, 0)
+            py_pytest_qcheckbox_coords: tuple[int, int] = (1,4)
+            py_pytest_tooltip: str = lang.MwConfig.Widget3.py_pytest_tooltip
+
+
+            py_interpreter_qcombobox_coords: tuple[int, int] = (0, 4)
+            py_unb_interpreter_box_coords: tuple[int, int] = (4, 4)
+            py_pkg_manager_rbtns_spacing: int = 4
+            QlineEditQSS: str = ("\n"
+                                 "                QLineEdit {\n"
+                                 "                    font-size: 12px;\n"
+                                 "                    border: 2px solid rgb(65, 65, 63);\n"
+                                 "                    border-radius: 5px;\n"
+                                 "                    background-color: rgb(30, 30, 28);\n"
+                                 "                    color: rgb(220, 220, 220);\n"
+                                 "                }\n"
+                                 "                QLineEdit:hover {\n"
+                                 "                    border: 2px solid rgb(150, 60, 105);      /* dawn pink */\n"
+                                 "                    background-color: rgb(38, 38, 36);        /* light pink */\n"
+                                 "                }\n"
+                                 "                QLineEdit:focus {\n"
+                                 "                    border: 2px solid rgb(236, 100, 175);     /* full pink */\n"
+                                 "                    background-color: rgb(44, 44, 42);\n"
+                                 "                }\n"
+                                 "                ")
+
+        @dataclass
+        class S2Dotnet:
+            dnet_LANGUAGE_ENTRIES: tuple[tuple[str, str, str, str], ...] = (
+                ("DOTNET:CS", "C#", "", " C# Language"),
+                ("DOTNET:FS", "F#", "", " F# Language"),
+                ("DOTNET:VB", "VB.NET", "", " VB.NET Language"),
+                )
+
+            dnet_UNITTEST_ENTRIES: tuple[tuple[str, str, str, str], ...] = (
+                    ("DOTNET:XUNIT", "xUnit", "", "xUnit"),
+                    ("DOTNET:NUNIT", "NUnit", "", "NUnit"),
+                    ("DOTNET:MSTEST", "MSTest", "", "MSTest"),
+                )
+            dnet_UNITTEST_MAX_PER_ROW: int = 4
+
+            dnet_FMK_RBTNS_ENTRIES: tuple[tuple[str, str, str, str], ...] = field(default_factory=lambda: (
+                ("DOTNET:AVALONIA", "Avalonia UI", "avalonia_logo.png",
+                 "lang.MwConfig.Widget3.dnet_avalonia_tooltip"),
+
+                ("DOTNET:ASPNET", "ASP.NET Core", "aspnet_logo.png",
+                 "lang.MwConfig.Widget3.dnet_aspnet_tooltip"),
+
+                ("DOTNET:BLAZOR", "Blazor", "blazor_logo.png",
+                 "lang.MwConfig.Widget3.dnet_blazor_tooltip"),
+
+                ("DOTNET:MAUI", ".NET MAUI", "maui_logo.png",
+                 "lang.MwConfig.Widget3.dnet_maui_tooltip"),
+
+                ("DOTNET:WPF", "WPF", "wpf_logo.png",
+                 "lang.MwConfig.Widget3.dnet_wpf_tooltip"),
+
+                ("DOTNET:WINFORMS", "WinForms", "winforms_logo.png",
+                 "lang.MwConfig.Widget3.dnet_winforms_tooltip"),
+
+                ("DOTNET:MONOGAME", "MonoGame", "monogame_logo.png",
+                 "lang.MwConfig.Widget3.dnet_monogame_tooltip"),
+
+                ("DOTNET:GODOT", "Godot .NET", "godot_logo.png",
+                 "lang.MwConfig.Widget3.dnet_godot_tooltip"),
+
+            ))
+            dnet_language_qlabel_coords: tuple[int, int] = (0, 0)
+            dnet_language_rbtns_coords: tuple[int, int] = (1, 0)
+            dnet_unittest_qlabel_coords: tuple[int, int] = (2, 0)
+            dnet_unittest_rbtns_coords: tuple[int, int] = (3, 0)
+            dnet_frameworks_sep_label_coords: tuple[int, int] = (4, 0)
+            dnet_fmk_rbtns_coords: tuple[int, int] = (5, 0)
+            dnet_slnx_qcheckbox_coords: tuple[int, int] = (1, 4)
+            dnet_sdk_qcombobox_coords: tuple[int, int] = (0, 4)
+            dnet_pkg_manager_rbtns_spacing: int = 4
+
 
 
 
@@ -904,10 +957,10 @@ class LogicVariables:
                         Reads available editors from the [editors] section of config.toml.
                         Only reads keys ending in '_cmd' (e.g. 'vscode_cmd', 'nvim_cmd').
                         For each editor, looks for an optional '_display' key for the human-readable name.
+                        Read values with tomllib; this method does not modify the configuration.
             """
             try:
-                with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-                    data: tomlkit.TOMLDocument = tomlkit.load(f)
+                data = TomlHandler._toml_readonly(CONFIG_PATH)
 
                 editors = data.get("editors", {})
                 result = []
@@ -931,32 +984,49 @@ class LogicVariables:
                 return ()
 
     class PythonVars:
-        py_uv_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "uv_path") or shutil.which("uv") or "" # noqa "" avoids crashes or None by returning an empy string which is falsy
-        py_poetry_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "poetry_path") or shutil.which( "poetry") or ""# noqa
-        py_hatch_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "hatch_path") or shutil.which("hatch") or ""  # noqa
-        py_pdm_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "pdm_path") or shutil.which("pdm") or ""# noqa
+        """Python tool paths and commands, initialised explicitly during startup."""
+        py_uv_path: str
+        py_poetry_path: str
+        py_hatch_path: str
+        py_pdm_path: str
+        py_pipenv_path: str
+        py_virtualenv_path: str
+        py_conda_path: str
+        py_mamba_path: str
+        py_pixi_path: str
+        py_uv_icmd: list[str]
+        py_poetry_icmd: list[str]
+        py_hatch_icmd: list[str]
+        py_pdm_icmd: list[str]
+        py_pipenv_icmd: list[str]
+        py_virtualenv_icmd: list[str]
+        py_conda_icmd: list[str]
+        py_mamba_icmd: list[str]
+        py_pixi_icmd: list[str]
 
-        py_pipenv_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "pipenv_path") or shutil.which("pipenv") or ""# noqa
-        py_virtualenv_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "virtualenv_path") or shutil.which("virtualenv") or ""# noqa
-        py_conda_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "conda_path") or shutil.which("conda") or ""# noqa
-        py_mamba_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "mamba_path") or shutil.which("mamba") or ""# noqa
-        py_pixi_path: str = TomlHandler.toml_get(CONFIG_PATH, "python", "pixi_path") or shutil.which("pixi") or ""# noqa
-            #----- iCmd stands for Init(ialise) Command -----#
-        py_uv_icmd: list[str] = [py_uv_path, "init"]  # uv init <proj_path>
-        py_poetry_icmd: list[str] = [py_poetry_path, "new"]  # poetry new <proj_path>
-        py_hatch_icmd: list[str] = [py_hatch_path, "new"]  # hatch new <proj_path>
-        py_pdm_icmd: list[str] = [py_pdm_path, "init"]  # pdm init (cdw=proj_path)
-        py_pipenv_icmd: list[str] = [py_pipenv_path, "install"]  # pipenv install (cdw=proj_path)
-        py_virtualenv_icmd: list[str] = [py_virtualenv_path,
-                                         "--python"]  # virtualenv -p <python_interpreter> .venv (cdw=proj_path)
-        py_conda_icmd: list[str] = [py_conda_path, "create",
-                                    "--yes",
-                                    "--prefix"]  # conda create --prefix <proj_path>/.conda
-        py_mamba_icmd: list[str] = [py_mamba_path, "create",
-                                    "--yes",
-                                    "--prefix"]  # mamba create --prefix <proj_path>
+        @classmethod
+        def initialise_paths(cls) -> None:
+            """Resolve tool paths after the shell environment has been initialised."""
+            cls.py_uv_path = TomlHandler.toml_get(CONFIG_PATH, "python", "uv_path") or shutil.which("uv") or ""
+            cls.py_poetry_path = TomlHandler.toml_get(CONFIG_PATH, "python", "poetry_path") or shutil.which("poetry") or ""
+            cls.py_hatch_path = TomlHandler.toml_get(CONFIG_PATH, "python", "hatch_path") or shutil.which("hatch") or ""
+            cls.py_pdm_path = TomlHandler.toml_get(CONFIG_PATH, "python", "pdm_path") or shutil.which("pdm") or ""
+            cls.py_pipenv_path = TomlHandler.toml_get(CONFIG_PATH, "python", "pipenv_path") or shutil.which("pipenv") or ""
+            cls.py_virtualenv_path = TomlHandler.toml_get(CONFIG_PATH, "python", "virtualenv_path") or shutil.which("virtualenv") or ""
+            cls.py_conda_path = TomlHandler.toml_get(CONFIG_PATH, "python", "conda_path") or shutil.which("conda") or ""
+            cls.py_mamba_path = TomlHandler.toml_get(CONFIG_PATH, "python", "mamba_path") or shutil.which("mamba") or ""
+            cls.py_pixi_path = TomlHandler.toml_get(CONFIG_PATH, "python", "pixi_path") or shutil.which("pixi") or ""
 
-        py_pixi_icmd: list[str] = [py_pixi_path, "init"]  # pixi init <proj_path>
+            # Build commands from the resolved executable paths.
+            cls.py_uv_icmd = [cls.py_uv_path, "init"]
+            cls.py_poetry_icmd = [cls.py_poetry_path, "new"]
+            cls.py_hatch_icmd = [cls.py_hatch_path, "new"]
+            cls.py_pdm_icmd = [cls.py_pdm_path, "init"]
+            cls.py_pipenv_icmd = [cls.py_pipenv_path, "install"]
+            cls.py_virtualenv_icmd = [cls.py_virtualenv_path, "--python"]
+            cls.py_conda_icmd = [cls.py_conda_path, "create", "--yes", "--prefix"]
+            cls.py_mamba_icmd = [cls.py_mamba_path, "create", "--yes", "--prefix"]
+            cls.py_pixi_icmd = [cls.py_pixi_path, "init"]
 
     package_names: dict[str, dict[str, str]] = {
         "pipenv": {
@@ -1009,4 +1079,4 @@ class LogicVariables:
 
 class BuildConfig:
 
-    DEV_ALLOW_RUN_FROM_SOURCE: bool = False
+    DEV_ALLOW_RUN_FROM_SOURCE: bool = True

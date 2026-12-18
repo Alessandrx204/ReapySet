@@ -3,7 +3,9 @@ from PySide6.QtGui import QResizeEvent
 from PySide6.QtWidgets import QMenuBar
 from tomlkit import TOMLDocument
 
-import ReapySet.widgets.widgets3.widget31_python.stacked_widget3 as SW3  # noqa
+import ReapySet.widgets.widgets3.widget31_python.stacked_widget31 as sw31
+import ReapySet.widgets.widgets3.widget33_dotnet.stacked_widget33 as sw33
+
 from ReapySet.common.core_logic.confirm_button_logic import ConfirmButtonLogic
 from ReapySet.common.toml_handler import TomlHandler
 from ReapySet.config import MwConfig as Mwc
@@ -25,7 +27,7 @@ class LogicMainWindow(RpsMainWindow):
         self.og_height = self.height()
         self.og_width = self.width()
 
-        #self.python_gen_widget = SW3.PythonWidget31(self)
+        #self.python_gen_widget = sw31.PythonWidget31(self)
         #self.python_gen_widget.hide()
         self.lang_btn_cfg = Mwc.LangBtnWidget()
         self._lang_widget = None
@@ -53,7 +55,7 @@ class LogicMainWindow(RpsMainWindow):
         match lang_id:
             case "PY":
                 TomlHandler.set_enabled_1lang("python")
-                self._lang_widget = SW3.PythonWidget31(
+                self._lang_widget = sw31.PythonWidget31(
                                                     theme_manager=self.theme_manager,
                                                     parent=self,
                                                         )
@@ -71,8 +73,13 @@ class LogicMainWindow(RpsMainWindow):
                 print("testing rust")
                 return
             case "DOTNET":
-                print("testing dotnet")
-                return
+                TomlHandler.set_enabled_1lang("dotnet")
+                self._lang_widget = sw33.DotnetWidget33(
+                                                theme_manager=self.theme_manager,
+                                                parent=self
+                                                        )
+                specific_h_expansion+=100
+
             case "KT":
                 print("testing kotlin/java")
                 return
@@ -200,7 +207,9 @@ class LogicMainWindow(RpsMainWindow):
 
     def _update_confirm_button(self) -> None:
         data: TOMLDocument = TomlHandler._toml_read()
-
+        if data["languages"]["dotnet"]["enabled"]:
+            self.confirm_button.setEnabled(False)
+            return # todo remove
         path_ok: bool = bool(data["global"]["project_path"].strip())
         lang_ok: bool = any(lang.get("enabled", False) for lang in data["languages"].values())
 

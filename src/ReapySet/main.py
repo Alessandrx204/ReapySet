@@ -4,14 +4,12 @@ import time
 
 import ReapySet.init_macos_term as init_sh
 from ReapySet.theme_manager import ThemeManager
-from ReapySet.config import BuildConfig
+from ReapySet.config import BuildConfig, LogicVariables
 
 start_time: float | int = time.perf_counter()
 
 
 def main() -> None:
-    init_sh.init_macos_term_path()
-
     #import qdarktheme
     from PySide6.QtCore import QTimer
     from PySide6.QtGui import QIcon, Qt
@@ -52,6 +50,19 @@ def main() -> None:
     m_window: LogicMainWindow = LogicMainWindow(theme_manager)
     #qdarktheme.setup_theme()
 
+    # Children added later also stay disabled until tool paths are ready.
+    m_window.central_widget2.setEnabled(False)
+
+    def on_environment_ready() -> None:
+        LogicVariables.PythonVars.initialise_paths()
+        m_window.central_widget2.setEnabled(True)
+        logger.info("Tool paths initialised.")
+
+    # Keep the process alive while the window opens; no blocking waits are used.
+    shell_process = init_sh.init_macos_term_path(m_window, on_environment_ready)
+    if shell_process is not None:
+        app.aboutToQuit.connect(shell_process.kill)
+
 
 
     icon: QIcon = QIcon(str(Mwc.Images().icon_path))
@@ -91,7 +102,7 @@ def main() -> None:
     m_window.original_geometry = m_window.geometry()
     logger.info(f"Maximum height: {m_window.maximumHeight()}")
 
-    # Calculates and print total startup time before entering the event loop
+    # Measures window startup; shell initialisation may still be running.
     end_time = time.perf_counter()
     logger.info(f"ReapySet started in: {end_time - start_time:.4f} seconds")
 

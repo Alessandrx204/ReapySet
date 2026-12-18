@@ -21,8 +21,9 @@ template_path = ""
 # ==============================================================================
 [languages.common]
 selected_framework = "" # PY:DJANGO PY:FASTAPI PY:PYSIDE6 PY:JUPYTER PY:FLASK JS:REACT JS:VUE
+language = ""
 project_app_name = "" # the name frameworks like django React etc are going to use
-unit_test_lib = "" # PY:PYTEST CS:XUNIT CS:NUNIT KT:JUNIT...
+unit_test_lib = "" # PY:PYTEST DOTNET:XUNIT DOTNET:NUNIT KT:JUNIT...
 
 [languages.python]
 enabled = false
@@ -46,8 +47,8 @@ compiler_path = "/usr/bin/rustc"
 enabled = false
 sdk_version = "10.0"
 sdk_path = "/usr/share/dotnet"
-sln_type = "sln"          # Options: sln, slnx
-language = "CS"           # Options: CS, FS, VB
+use_slnx = false          # Options: sln, slnx
+language = "DOTNET:CS"           # Options: DOTNET:CS, DOTNET:FS, DOTNET:VBNET
 unit_test_library = ""    # Empty string means none can be MStest xunit Nunit...
 flat_layout = false       # true = project and solution in the same folder
 

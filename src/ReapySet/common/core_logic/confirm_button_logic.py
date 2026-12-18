@@ -10,8 +10,6 @@ from typing import Any
 from PySide6.QtCore import QThread, Signal, QUrl, QRegularExpression
 from PySide6.QtGui import QDesktopServices, QRegularExpressionValidator
 from PySide6.QtWidgets import QMessageBox, QPushButton, QLineEdit, QGridLayout
-from cookiecutter.exceptions import CookiecutterException
-from cookiecutter.main import cookiecutter
 from tomlkit import TOMLDocument
 
 from ReapySet.common.core_logic.MwFunctions import MwFuncs as Mwf
@@ -827,6 +825,9 @@ class ConfirmButton2ndThread(QThread):
         Generates a project from a Cookiecutter template.
         Returns the generated project path, or None if generation fails.
         """
+        from cookiecutter.exceptions import CookiecutterException
+        from cookiecutter.main import cookiecutter
+
         cookiecutter_config = self.data.get("cookiecutter", {})
         template_path = Path(cookiecutter_config.get("template_path", "")).expanduser()
         output_dir_path = Path(self.proj_path).expanduser()
@@ -1538,7 +1539,7 @@ class ConfirmButtonLogic:
                 self._window_popup("uv", p_learn_more_url="https://docs.astral.sh/uv/guides/projects/",
                                    p_window_title="uv: project initialisation or sync failed!", p_msg_txt="",
                                    p_info_txt=(
-                                       f"{Mwc.Widget3.uv_error_msg}: {error_info}"
+                                       f"{Mwc.Widget3.S1Python.uv_error_msg}: {error_info}"
                                    ))
                 return
 

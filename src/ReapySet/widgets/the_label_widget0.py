@@ -86,18 +86,17 @@ class GreetingsGetter:
 
     @staticmethod
     def get_greeting() -> str:
-
-        toml_file: dict[str, Any] = TomlHandler._toml_read(GREETINGS_PATH)
-
-        name: str = TomlHandler.toml_get(CONFIG_PATH, "personal", "profile_name") or "User"
-
-
-        lang: str = val if (val := TomlHandler.toml_get(CONFIG_PATH, "personal", "language")) in {"en", "it", "la"} else "en"
+        """Choose a localised greeting, loading its data only when enabled."""
         is_greetings_enabled = TomlHandler.toml_get(CONFIG_PATH, "personal", "enabled_greetings") is True
 
         if not is_greetings_enabled:
             logger.info(is_greetings_enabled)
             return "\nReapySet\n"
+
+        # Greetings are read-only resources, so only their values are parsed.
+        toml_file: dict[str, Any] = TomlHandler._toml_readonly(GREETINGS_PATH)
+        name: str = TomlHandler.toml_get(CONFIG_PATH, "personal", "profile_name") or "User"
+        lang: str = val if (val := TomlHandler.toml_get(CONFIG_PATH, "personal", "language")) in {"en", "it", "la"} else "en"
 
 
         now: dtime.datetime = dtime.datetime.now()

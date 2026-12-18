@@ -91,7 +91,7 @@ py_unb_interp_qlinedit_top_txt = "exact Interp. version\n(only uv & conda based 
 
 py_unb_interp_qlinedit_inner_txt = "e.g. 3.13.5"
 
-py_frameworks_sep_label_txt = " Python Frameworks & Templates :3  "
+py_fmk_label_txt = " Python Frameworks & Templates :3  "
 
 
 [en.MwConfig.Widget3.PackageManagers.uv]
@@ -358,7 +358,7 @@ py_unb_interp_qlinedit_top_txt = "Versione esatta dell'interprete\n(solo uv e st
 
 py_unb_interp_qlinedit_inner_txt = "es. 3.13.5 "
 
-py_frameworks_sep_label_txt = "Framework e template Python :3 "
+py_fmk_label_txt = "Framework e template Python :3 "
 
 [it.MwConfig.Widget3.PackageManagers.uv]
 
@@ -537,6 +537,279 @@ tooltip = """PyTest è un framework di unit testing per Python:
 
 
 #---------------------------------------------------
+[ja.MwConfig]
+mw_title = "ReapySet"
+default_label = "(既定)"
+
+file_menu = "ファイル(&F)"
+view_menu= "表示(&V)"
+help_menu = "ヘルプ(&H)"
+settings_menu = "設定(&S)..."
+quit_action = "ReapySetを終了(&Q)"
+locate_config_file_action_txt = "config.tomlファイルの場所を表示(&L)"
+locate_input_cache_file_action_txt = "入力キャッシュファイルの場所を表示(&I)"
+locate_log_file_action_txt = "ロッグファイルの場所を表示(&O)"
+reset_window_pos_action_txt = "ウインドウの初期位置に戻す(&R)"
+github_action = "GitHubリポジトリ(&G)"
+license_action = "ReapySetライセンス(&C)"
+third_party_licenses_action = "オープンソースライセンス(&O)"
+about_action = "ReapySetについて(&A)"
+about_txt_title = "ReapySetについて"
+about_txt = """<h3>ReapySet</h3>
+                <p>バーション: beta 5.5.2</p>
+                <p>プロジェクトブートストラッパー環境ランチャー</p>
+                <p>オープンソースソフトウェアによって支えられています</p>
+                <p>Copyright © Alessandra 2026</p>"""
+
+toml_error_txt = "設定ファイルファイルにエラーが含まれています"
+toml_error_txt_title = "設定ファイルが無効です"
+toml_settings_window_title = "設定 (config.toml)"
+toml_settings_window_save_button = "保存して閉じる(&S)"
+toml_settings_window_close_button = "保存せずに閉じる(&C)"
+
+learn_more_txt = "さらに詳しく"
+download_btn_txt = "ダウンロード"
+NONE_editor_display = "使用しない"
+confirm_btn_txt = "確認"
+if_enabled_txt = "(有効な場合)"
+back_button_txt = "戻る"
+
+
+
+
+[ja.MwConfig.Widget1]
+github_box_top_label = """\nGitHubからインポート"""
+
+github_box_placeholder_txt = "COMING SOON "
+
+path_box_top_label = """
+\nプロジェクト保存先:
+(ダボるクリックして参照)"""
+
+path_box_placeholder_txt = "プロジェクトのパス..."
+
+sample_box_top_label = "🍪 CookieCutter(Beta):\n  パスを入力\n  (ダボるクリックして参照)"
+
+ccboilerplates_box_placeholder_txt = "cctemplates/paths/example "
+
+cookiecutter_error_msg = "無効なテンプレートパスが設定されています。"
+
+browse_button_text = "参照"
+
+
+
+
+
+
+
+
+
+browse_window_fails_title = "ファイルが見つかりません"
+browse_window_fails_txt = "ファイル／ディレクトリが見つかりません."
+browse_window_fails_info = "パス:\n{path}\n  は存在しません"
+select_editor_Combobox_top_label = ""
+
+
+[ja.MwConfig.LangBtnWidget]
+python_button_text = "Python"
+
+javascript_button_text = "TypeScript/JavaScript (W.I.P.)"
+
+rust_button_text = "Rust (W.I.P.)"
+
+dotnet_button_text = ".NET (W.I.P.)"
+
+kotlin_button_text = "Kotlin/Java (W.I.P.)"
+
+cpp_button_text = "C/C++"
+
+go_button_text = "Go"
+
+lua_button_text = "Lua"
+
+gdscript_button_text = "GDScript"
+
+
+[ja.MwConfig.Widget3]
+py_qlabel_txt = "Pythonワークスペースを準備してください (^-^)/"
+
+py_interp_qcbox_top_txt = "ローカルのインタプリタ"
+
+py_unb_interp_qlinedit_top_txt = "正確なインタプリタバージョン\n(uv・conda ベースのみ)"
+
+
+py_unb_interp_qlinedit_inner_txt = "例：3.13.5"
+
+py_fmk_label_txt = "Python フレームワーク・テンプレート :3"
+
+
+[ja.MwConfig.Widget3.PackageManagers.uv]
+name = "uv"
+
+tooltip = """Ultra-fast modern Python package and project manager
+             written in rust is the Fastest choice for most new Python projects."""
+
+error_msg = """:( \nNote: make sure uv is installed, the Python interpreter is valid "
+                        "and the project path is usable.\n\nDetails"""
+[ja.MwConfig.Widget3.PackageManagers.venv]
+name = "Pip"
+
+tooltip = """Python's standard built-in package manager and virtual environment workflow."""
+
+
+[ja.MwConfig.Widget3.PackageManagers.poetry]
+name = "Poetry"
+
+tooltip = """Best suited to dependency locking, project management and package publishing."""
+
+
+[ja.MwConfig.Widget3.PackageManagers.hatch]
+name = "Hatch"
+
+tooltip = """Ideal for packaging, testing and development across multiple environments."""
+
+
+[ja.MwConfig.Widget3.PackageManagers.conda]
+name = "Conda"
+
+tooltip = """Best suited to scientific projects and environments containing native
+or non-Python dependencies."""
+
+conda_mamba_error_msg = "environment creation failed!"
+
+[ja.MwConfig.Widget3.PackageManagers.pixi]
+name = "Pixi"
+
+tooltip = """A modern, fast and reproducible Conda-compatible workflow written in Rust."""
+
+pixi_error_msg = "project initialisation failed!"
+[ja.MwConfig.Widget3.PackageManagers.mamba]
+name = "Mamba"
+
+tooltip = """A much faster, largely compatible replacement for the traditional
+Conda command-line workflow."""
+
+
+[ja.MwConfig.Widget3.PackageManagers.pipenv]
+name = "Pipenv"
+
+tooltip = """A traditional Pipfile-based workflow combining pip, dependency locking
+and virtual environments."""
+
+
+[ja.MwConfig.Widget3.PackageManagers.virtualenv]
+name = "Virtualenv"
+
+tooltip = """Creates virtual environments with additional compatibility options
+beyond Python's standard venv module."""
+
+
+[ja.MwConfig.Widget3.PackageManagers.pdm]
+name = "PDM"
+
+tooltip = """A modern, standards-based project and dependency manager for developers
+who do not want the Poetry workflow."""
+
+
+[ja.MwConfig.Widget3.Frameworks.django]
+name = "Django"
+popup_subtitle = "snake_caseでの入力がおすすめです"
+popup_qlinedit_innertext = "アプリ名前は...?"
+popup_toptext = "Djangoアプリの名前を入力してください"
+tooltip = """A full-featured web framework with an ORM, authentication,
+an administration panel and many built-in components."""
+
+
+[ja.MwConfig.Widget3.Frameworks.flask]
+name = "Flask"
+
+tooltip = """A minimal and flexible web framework, ideal for small projects,
+APIs and custom architectures."""
+
+
+[ja.MwConfig.Widget3.Frameworks.fastapi]
+name = "FastAPI"
+
+tooltip = """A high-performance API framework with automatic validation,
+type hints and OpenAPI documentation."""
+
+
+[ja.MwConfig.Widget3.Frameworks.streamlit]
+name = "Streamlit"
+
+tooltip = """Build interactive data applications and dashboards directly
+from Python with minimal code."""
+
+
+[ja.MwConfig.Widget3.Frameworks.pyscript]
+name = "PyScript"
+
+tooltip = """Run Python directly in the browser through WebAssembly,
+using full CPython through Pyodide or MicroPython,
+with access to browser APIs."""
+
+
+[ja.MwConfig.Widget3.Frameworks.pyside6]
+name = "PySide6"
+
+tooltip = """Qt's Official Python framework for creating Advanced cross-platform desktop applications"
+             with native-looking GUIs.\t(such as this very one you're using!)"""
+
+
+[ja.MwConfig.Widget3.Frameworks.jupyter]
+name = "Jupyter Notebook"
+
+tooltip = """Interactive notebooks for data analysis, visualisation,
+experimentation and machine learning."""
+
+
+[ja.MwConfig.Widget3.Frameworks.marimo]
+name = "marimo"
+
+tooltip = """A modern, reactive alternative to Jupyter: notebooks executable as
+Python scripts, ideal for dashboards, data analysis, and reproducible research."""
+
+
+[ja.MwConfig.Widget3.Frameworks.flet]
+name = "Flet"
+
+tooltip = """A modern framework for building web, desktop and mobile apps in pure Python,
+using Flutter as rendering engine without needing to write any Dart code!"""
+
+
+[ja.MwConfig.Widget3.Frameworks.tkinter]
+name = "ctk/Tkinter"
+
+tooltip = """Python’s standard, built-in GUI library (Tkinter),
+ideal for creating lightweight, fast desktop interfaces with minimal code.
+(CustomTkinter is a modern styled version)"""
+
+tk_choice_question_txt = "Select a choice between CustomTkinter(CTk) and Tkinter"
+tk_choice_info_txt = "Tkinter is the original Built-in module from python standard library.\n\n CustomTkinter is an enhanced modernised version (developed by a third party)."
+
+
+
+[ja.MwConfig.Widget3.Frameworks.ptb]
+name = "Python Telegram Bot"
+
+tooltip = """PTB(Python Telegram Bot) is an asynchronous, high-performance Python library for Telegram Bot APIs,
+            perfect for building bots, automation and group chat tools with ease."""
+
+
+[ja.MwConfig.Widget3.Frameworks.discordpy]
+name = "Discord.py"
+
+tooltip = """An asynchronous Python wrapper for the Discord API, useful tool for
+the creation of custom bots, message handling and server moderation."""
+
+[ja.MwConfig.Widget3.Frameworks.pytest]
+name = "PyTest"
+
+tooltip = """PyTest is a unit testing framework for Python,\n"
+             "it allows you to write and run tests for your Python code."""
+
+
+#-----------------------------------------------------------------------#
 
 
 [la.MwConfig]

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import shutil
 import tempfile
+import tomllib
 from importlib import resources
 from importlib.abc import Traversable
 from pathlib import Path
@@ -64,6 +65,7 @@ class TomlHandler:
     def _toml_load(p_doc_path: TomlReadable | None = None) -> tomlkit.TOMLDocument:
         """
         Loads a TOML document.
+        Uses tomlkit to retain comments and formatting for subsequent edits.
         - If p_doc_path is None, reads the current temporary project TOML.
         - If p_doc_path is Path, reads a real filesystem file.
         - If p_doc_path is Traversable, reads a bundled importlib resource.
@@ -71,6 +73,20 @@ class TomlHandler:
         doc = p_doc_path or TomlHandler._dest_path()
         with doc.open("r", encoding="utf-8") as f:
             return tomlkit.load(f)
+
+    @staticmethod
+    def _toml_readonly(p_doc_path: TomlReadable | None = None) -> dict[str, Any]:
+        """Reads TOML values without retaining the document's formatting.
+
+        Accept a filesystem path or a bundled resource; default to the project
+        sandbox when no path is supplied. Open in binary mode for tomllib.
+        Read the file afresh on every call: no cache is used.
+        The returned dictionary is mutable, but this method never writes it
+        back. Use _toml_read() for documents that will subsequently be edited.
+        """
+        doc = p_doc_path or TomlHandler._dest_path()
+        with doc.open("rb") as f:
+            return tomllib.load(f)
 
     @staticmethod
     def initialise_sandbox() -> None:
@@ -104,6 +120,7 @@ class TomlHandler:
 
     @staticmethod
     def _toml_read(p_doc_path: TomlReadable | None = None) -> tomlkit.TOMLDocument:
+        """Read an editable document, preserving comments and formatting."""
         return TomlHandler._toml_load(p_doc_path)
 
     @staticmethod
@@ -137,11 +154,13 @@ class TomlHandler:
                  key: str,
                  subsection: str | None = None
                  ) -> Any | None:
-        """
-       reads a specific value from a TOML.
+        """Reads a value using tomllib; return None for a missing file or key.
+
+        Only values are needed here, so no editable document is constructed.
+        Keep the existing section and subsection lookup behaviour.
         """
         try:
-                data: TOMLDocument = TomlHandler._toml_load(p_file)
+                data: dict[str, Any] = TomlHandler._toml_readonly(p_file)
                 return data[section][subsection][key] if subsection else data[section][key]
 
         except (FileNotFoundError, KeyError) as e:

@@ -1,10 +1,11 @@
-from tomlkit import TOMLDocument
+from typing import Any
 from ReapySet.common.toml_handler import TomlHandler, I18N_FILE_PATH, CONFIG_PATH
 
 
 TomlHandler.ensure_config_exists() # Ensures the config file exists, creating it if missing on first boot.
 
-_I18N: TOMLDocument = TomlHandler._toml_read(I18N_FILE_PATH)
+# Translations only need their values; no formatting-preserving document is required.
+_I18N: dict[str, Any] = TomlHandler._toml_readonly(I18N_FILE_PATH)
 lang = TomlHandler.toml_get(
     CONFIG_PATH,
     "personal",
@@ -299,8 +300,8 @@ class MwConfig:
             "py_unb_interp_qlinedit_inner_txt"
         ]
 
-        py_frameworks_sep_label_txt: str = _section[
-            "py_frameworks_sep_label_txt"
+        py_fmk_label_txt: str = _section[
+            "py_fmk_label_txt"
         ]
 
         py_qlabel_qss: str = """
