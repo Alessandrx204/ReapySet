@@ -47,9 +47,9 @@ Think of it as a **developer launcher + project initialiser**, with a focus on c
 | Feature | Status |
 |----------|--------|
 | python | ⚠️ In progress |
-| JavaScript/typescript | ⏳ Next|
-| .NET | 🚧 Planned |
-| rust | 🚧 Planned |
+| .NET | Next |
+| JavaScript/typescript |  Planned |
+| rust |  Planned |
 | Mojo | 📝 Considered  |
 | Docker | 📝 Condidered |
 | Kotlin/java |  TBD  |
