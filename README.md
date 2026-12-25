@@ -1,5 +1,16 @@
-# (WIP) ReapySet
-developer environment initialiser written in pyside6 still eavily in development
+
+<p align="center">
+  <img src="src/ReapySet/resources/icon.png"
+       width="160"
+       alt="ReapySet logo">
+</p>
+
+<h1 align="center">(W.I.P.)ReapySet</h1>
+
+
+
+<h3 align="center">developer environment initialiser written in pyside6</h3>
+<h4 align="center">(still eavily in development)</h3>
 
 
 
