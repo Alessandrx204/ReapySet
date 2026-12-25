@@ -173,7 +173,7 @@ easy locate your files:
 - Python 3.13.5+
 - PySide6
 - pyobjc on OS X (on legacy versions)
-- qtdarktheme ( on legacy versions)
+- qtdarktheme 
 - tomlkit
 - cookiecutter
 - platformdirs 
