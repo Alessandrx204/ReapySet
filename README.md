@@ -173,7 +173,7 @@ easy locate your files:
 - Python 3.13.5+
 - PySide6
 - pyobjc on OS X (on legacy versions)
-- qtdarktheme
+- qtdarktheme ( on legacy versions)
 - tomlkit
 - cookiecutter
 - platformdirs 
@@ -227,7 +227,7 @@ Current development state:
 - [ ] GitHub project import (It's surprisignly extremely harder than expected)
 - [ ] CookieCutter Boilerplates support (i hate writing those)
 - [X] Per-language configuration presets
-- [ ] JavaScript support
+- [ ] JavaScript & .NET support
 - [ ] Better view on Linux / Windows 
 - [ ] Command line version
 
@@ -243,6 +243,23 @@ ReapySet tries to stay:
 - **Developer-first** → less setup, more coding
 - **Sovreign** →  Made by EU Developers mainly for EU developers
 - **Cozy** →  cute greetings, about IT, European and lgbtq civil rights and history, always comfy ✨
+
+
+## AI Usage:
+
+Reapyset remains human:
+- no automated commits
+- no blackbox implementations
+- no vibecoding
+- no freeroaming agents
+
+AI usage is restricted to:
+- Refactor names across the codebase (wherever IDEs strugge to)
+- Learning by explaing the Qt's & other libraries documentation
+- repetitive jobs (such as writing down dozen of RGB colours list given the pallette and Qss whose aren't really an art)
+- helping to trasform hardcoded strings into TOML keys for localisation
+( all localisations aside Roman Latin one are human made)
+
 
 ---
 
