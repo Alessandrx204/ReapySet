@@ -2,6 +2,16 @@
 developer environment initialiser written in pyside6 still eavily in development
 
 
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-Apple%20silicon%20%7C%20Intel-555555?logo=apple&logoColor=white&style=flat-square" alt="macOS Apple silicon, Intel">
+  <img src="https://img.shields.io/badge/Linux-555555?logo=linux&logoColor=white&style=flat-square" alt="Linux">
+  <img src="https://img.shields.io/badge/Windows-555555?logo=windows&logoColor=white&style=flat-square" alt="Windows">
+  <br>
+  <img src="https://img.shields.io/badge/uncompiled%20Python-anywhere-6f42c1?labelColor=555555&logo=python&logoColor=white&style=flat-square" alt="uncompiled Python anywhere">
+</p>
+
+
 # ReapySet 🚀
 
 **A modern, lightweight and opinionated project bootstrapper for developers.**
