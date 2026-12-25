@@ -210,6 +210,11 @@ or
 python -m ReapySet.main
 ```
 
+To run ReapySet from source, ensure the following flag is enabled in `config.py`:
+
+```python
+DEV_ALLOW_RUN_FROM_SOURCE: bool = True
+```
 ---
 
 ## Project Status
